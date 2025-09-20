@@ -1,0 +1,532 @@
+import { useState } from "react";
+
+// Datos de candidaturas extraídos directamente de los archivos proporcionados por el usuario
+const candidaturasCompletas = [
+  {
+    nombre: "UNION DEL CENTRO DEMOCRATICO",
+    color: "#b3d7ff",
+    senadores: [
+      { posicion: 1, nombre: "DIEGO RAMIRO GUELAR" },
+      { posicion: 2, nombre: "MARIA LUCIANA MINASSIAN" }
+    ],
+    diputados: [
+      { posicion: 1, nombre: "MARCELO EDUARDO PORTAS DALMAU" },
+      { posicion: 2, nombre: "MARÍA LAURA BARRERA" },
+      { posicion: 3, nombre: "FABRICIO LEANDRO LATRONICO" },
+      { posicion: 4, nombre: "DIANA IRIS SARACENI" },
+      { posicion: 5, nombre: "MARIANO RAMELLA" },
+      { posicion: 6, nombre: "VANESA CECILIA AMERI" },
+      { posicion: 7, nombre: "JOAQUIN JEANNERET" },
+      { posicion: 8, nombre: "NORMA BEATRIZ ROLDAN" },
+      { posicion: 9, nombre: "PEDRO PABLO PUSINERI" },
+      { posicion: 10, nombre: "MARIA FLORA BLANCK MENDOZA" },
+      { posicion: 11, nombre: "FACUNDO AUGUSTO GANDULFO" },
+      { posicion: 12, nombre: "MARIA ISABEL ACKERLEY" },
+      { posicion: 13, nombre: "MARCELO ALEJANDRO RUFFO" }
+    ]
+  },
+  {
+    nombre: "GEN",
+    color: "#f5c4c4",
+    senadores: [
+      { posicion: 1, nombre: "FACUNDO FRANCISCO MANES" },
+      { posicion: 2, nombre: "CARLA BETINA PITIOT" }
+    ],
+    diputados: [
+      { posicion: 1, nombre: "SERGIO FERNANDO ABREVAYA" },
+      { posicion: 2, nombre: "VIVIANA ANDREA DIROLLI" },
+      { posicion: 3, nombre: "MARTIN SANTIAGO BORGNA" },
+      { posicion: 4, nombre: "MIRNA MARCELA BIGLIONE" },
+      { posicion: 5, nombre: "FERNANDO GRIL" },
+      { posicion: 6, nombre: "IVANA GISELLE GONZALEZ DE LA VEGA" },
+      { posicion: 7, nombre: "MARCELO EUGENIO INSUA" },
+      { posicion: 8, nombre: "ANA LIA ETCHEGARAY" },
+      { posicion: 9, nombre: "EMILIO CORNAGLIA" },
+      { posicion: 10, nombre: "MANUELA VICTORIA FERNANDEZ ROA" },
+      { posicion: 11, nombre: "SERGIO DANIEL HEMSANI" },
+      { posicion: 12, nombre: "SOL CAROLA TAKARA" },
+      { posicion: 13, nombre: "FERNANDO NESTOR BERTANI" }
+    ]
+  },
+  {
+    nombre: "LA IZQUIERDA EN LA CIUDAD",
+    color: "#ff3d3d",
+    senadores: [
+      { posicion: 1, nombre: "HECTOR ANTONIO HEBERLING" },
+      { posicion: 2, nombre: "MARIA BELEN D AMBROSIO ROMERO" }
+    ],
+    diputados: [
+      { posicion: 1, nombre: "FEDERICO WINOKUR" },
+      { posicion: 2, nombre: "VIOLETA AZRIEL ALONSO" },
+      { posicion: 3, nombre: "MATÍAS EMILIANO BRITO" },
+      { posicion: 4, nombre: "MARIANA RUEDA KRAMER" },
+      { posicion: 5, nombre: "ENRIQUE ALEJANDRO LEIVA" },
+      { posicion: 6, nombre: "NATACHA HAEBERER" },
+      { posicion: 7, nombre: "ROBERTO DAVID AZRIEL" },
+      { posicion: 8, nombre: "LUCIA WALDMAN" },
+      { posicion: 9, nombre: "ROQUE DARIO PARRA" },
+      { posicion: 10, nombre: "SOL ATTADIA" },
+      { posicion: 11, nombre: "JULIAN NAHUEL LUCIANO" },
+      { posicion: 12, nombre: "LEILA SOLEDAD ARGUELLO" },
+      { posicion: 13, nombre: "JUAN PABLO PARDO CALDERON" }
+    ]
+  },
+  {
+    nombre: "ALIANZA POTENCIA",
+    color: "#ffe066",
+    senadores: [
+      { posicion: 1, nombre: "JUAN MARTIN PALEO" },
+      { posicion: 2, nombre: "ANA LUISA PAULESU" }
+    ],
+    diputados: [
+      { posicion: 1, nombre: "RICARDO HIPÓLITO LOPEZ MURPHY" },
+      { posicion: 2, nombre: "BERNARDA FAIT" },
+      { posicion: 3, nombre: "LEOPOLDO FRANCISCO SAHORES" },
+      { posicion: 4, nombre: "ISABEL ELVIRA COSPITO" },
+      { posicion: 5, nombre: "CARLOS ALFREDO RODRIGUEZ" },
+      { posicion: 6, nombre: "BIANCA DELL'AQUILA SMITH" },
+      { posicion: 7, nombre: "MIGUEL ANGEL CHAMLI" },
+      { posicion: 8, nombre: "VALERIA VICTORIA JARMOLIUK VIDENKINA" },
+      { posicion: 9, nombre: "LUIS ARIEL CASTILLO" },
+      { posicion: 10, nombre: "MARIA ROSA DAVAGNINO" },
+      { posicion: 11, nombre: "MIGUEL ANGEL LACOUR" },
+      { posicion: 12, nombre: "SOLANGE ALDANA LEDO" },
+      { posicion: 13, nombre: "JONATHAN ARIEL TOLISANO" }
+    ]
+  },
+  {
+    nombre: "HAGAMOS FUTURO",
+    color: "#ff6699",
+    senadores: [
+      { posicion: 1, nombre: "MARIA MARCELA CAMPAGNOLI" },
+      { posicion: 2, nombre: "CLAUDIO GABRIEL CINGOLANI" }
+    ],
+    diputados: [
+      { posicion: 1, nombre: "HERNAN LEANDRO REYES" },
+      { posicion: 2, nombre: "MARIA CECILIA FERRERO" },
+      { posicion: 3, nombre: "JORGE ALBERTO GIORNO" },
+      { posicion: 4, nombre: "MARÍA SILVIA PACE" },
+      { posicion: 5, nombre: "JUAN FACUNDO DEL GAISO" },
+      { posicion: 6, nombre: "VANINA SQUETINO" },
+      { posicion: 7, nombre: "JUAN FRANCISCO ROSATI DIAZ" },
+      { posicion: 8, nombre: "SOLEDAD GISELA AULITA" },
+      { posicion: 9, nombre: "ANDRÉS GONZALEZ BALCARCE" },
+      { posicion: 10, nombre: "FLORENCIA ANY MARKARIAN" },
+      { posicion: 11, nombre: "DIEGO NORBERTO FALCON" },
+      { posicion: 12, nombre: "MONICA LILIANA MACHIN" },
+      { posicion: 13, nombre: "DELFIN MANUEL HUERGO" }
+    ]
+  },
+  {
+    nombre: "LA LIBERTAD AVANZA",
+    color: "#cc66cc",
+    senadores: [
+      { posicion: 1, nombre: "PATRICIA BULLRICH" },
+      { posicion: 2, nombre: "AGUSTIN ANIBAL MONTEVERDE" }
+    ],
+    diputados: [
+      { posicion: 1, nombre: "ALEJANDRO EDUARDO FARGOSI" },
+      { posicion: 2, nombre: "PATRICIA NOEMI HOLZMAN" },
+      { posicion: 3, nombre: "NICOLAS MARIO EMMA" },
+      { posicion: 4, nombre: "SABRINA CARLOTA AJMECHET" },
+      { posicion: 5, nombre: "FERNANDO DE ANDREIS" },
+      { posicion: 6, nombre: "ANTONELA GIAMPIERI" },
+      { posicion: 7, nombre: "ANDRES MARCELO LEONE" },
+      { posicion: 8, nombre: "VALERIA PATRICIA RODRIGUES TRIMARCHI" },
+      { posicion: 9, nombre: "FERNANDO HECTOR PEDROSA" },
+      { posicion: 10, nombre: "MARIA FERNANDA ARAUJO" },
+      { posicion: 11, nombre: "LAUTARO DIEGO SAPONARO" },
+      { posicion: 12, nombre: "PALOMA DANIELA LINIK" },
+      { posicion: 13, nombre: "JUAN MANUEL BENSUSAN" }
+    ]
+  },
+  {
+    nombre: "PARTIDO FEDERAL",
+    color: "#ffffff",
+    senadores: [
+      { posicion: 1, nombre: "AGUSTIN DANTE ROMBOLA" },
+      { posicion: 2, nombre: "MARINA GABRIELA PEREZ DAMIL" }
+    ],
+    diputados: [
+      { posicion: 1, nombre: "DANIEL ANDRES LIPOVETZKY" },
+      { posicion: 2, nombre: "ISABEL ANGELA FIGUEROA" },
+      { posicion: 3, nombre: "FRANCO ARIEL MANGIONE" },
+      { posicion: 4, nombre: "MAYRA AYELEN AZPELICUETA" },
+      { posicion: 5, nombre: "TOMAS RAUL HOERTH ALCONADA" },
+      { posicion: 6, nombre: "ANTONELLA LUDMILA ROMBOLA" },
+      { posicion: 7, nombre: "GONZALO FERNANDO PEREYRA" },
+      { posicion: 8, nombre: "CLAUDIA ALEJANDRA CENTOLA" },
+      { posicion: 9, nombre: "TOMAS EZEQUIEL NOVILE" },
+      { posicion: 10, nombre: "ALEJANDRA MARIELA CARRIO" },
+      { posicion: 11, nombre: "HECTOR BENJAMIN LORENZETTI" },
+      { posicion: 12, nombre: "MARIELA GISELLE SZMULEWICZ" },
+      { posicion: 13, nombre: "HERNAN DARIO MIELNICZUK" }
+    ]
+  },
+  {
+    nombre: "INTEGRAR",
+    color: "#6699cc",
+    senadores: [
+      { posicion: null, nombre: "NO PRESENTA" }
+    ],
+    diputados: [
+      { posicion: 1, nombre: "MARCELO SEBASTIAN GOMEZ" },
+      { posicion: 2, nombre: "SOFIA RIOS" },
+      { posicion: 3, nombre: "PABLO TORRES" },
+      { posicion: 4, nombre: "JUAN MORALES" },
+      { posicion: 5, nombre: "MARIA FLORENCIA PEREZ" },
+      { posicion: 6, nombre: "MARTIN GOMEZ" },
+      { posicion: 7, nombre: "ELISA FERNANDEZ" },
+      { posicion: 8, nombre: "CARLOS ALBERTO SOSA" },
+      { posicion: 9, nombre: "MARIA JOSEFA GARCIA" },
+      { posicion: 10, nombre: "ANTONIO MARIO LOPEZ" },
+      { posicion: 11, nombre: "ROBERTO DANIEL LOPEZ" },
+      { posicion: 12, nombre: "ALEJANDRA SOLEDAD LOPEZ" },
+      { posicion: 13, nombre: "DANIEL ADRIAN LOPEZ" }
+    ]
+  },
+  {
+    nombre: "MOVIMIENTO PLURAL",
+    color: "#6699ff",
+    senadores: [
+      { posicion: 1, nombre: "GUSTAVO RAUL D ELIA" },
+      { posicion: 2, nombre: "MARIANA SOLEDAD FUNES LLANEZA" }
+    ],
+    diputados: [
+      { posicion: 1, nombre: "MARCELO DANIEL PERETTA" },
+      { posicion: 2, nombre: "JIMENA CASTIÑEIRA ARCE" },
+      { posicion: 3, nombre: "JORGE SEGUNDO PORCEL DE PERALTA" },
+      { posicion: 4, nombre: "ELSA AURORA NIETO" },
+      { posicion: 5, nombre: "JORGE ROSARIO FERRI" },
+      { posicion: 6, nombre: "CECILIA MARIA MARGARITA CONTRERAS GOMEZ" },
+      { posicion: 7, nombre: "DIEGO HERNAN LUDUEÑA" },
+      { posicion: 8, nombre: "MALVINA LILIANA STARKER" },
+      { posicion: 9, nombre: "JOSÉ MANUEL GARCIA" },
+      { posicion: 10, nombre: "GABRIELA ALICIA OBREGON" },
+      { posicion: 11, nombre: "ELIODORO MARTINEZ" },
+      { posicion: 12, nombre: "MARIA CECILIA ANALIA BONZO" },
+      { posicion: 13, nombre: "SERGIO DANIEL PALLOTTO" }
+    ]
+  },
+  {
+    nombre: "FUERZA PATRIA",
+    color: "#74BDEE",
+    senadores: [
+      { posicion: 1, nombre: "MARIANO RECALDE" },
+      { posicion: 2, nombre: "ANA JOSEFINA ARIAS" }
+    ],
+    diputados: [
+      { posicion: 1, nombre: "ITAI HAGMAN" },
+      { posicion: 2, nombre: "RAQUEL CECILIA KISMER" },
+      { posicion: 3, nombre: "SANTIAGO LUIS ROBERTO" },
+      { posicion: 4, nombre: "LUCIA CÁMPORA" },
+      { posicion: 5, nombre: "ERNESTO ANDRES GIACOMINI" },
+      { posicion: 6, nombre: "MARA BRAWER" },
+      { posicion: 7, nombre: "JUAN JOSE TUFARO" },
+      { posicion: 8, nombre: "NATALIA BELEN SALVO" },
+      { posicion: 9, nombre: "GUSTAVO DAMIAN MENDELOVICH" },
+      { posicion: 10, nombre: "LUCIA CANCELA" },
+      { posicion: 11, nombre: "JUAN MANUEL MAURO" },
+      { posicion: 12, nombre: "AGOSTINA AGUDIN" },
+      { posicion: 13, nombre: "DANIEL ROBERTO SICILIANO" }
+    ]
+  },
+  {
+    nombre: "FRENTE DE IZQUIERDA Y DE TRABAJADORES - UNIDAD",
+    color: "#ff3d3d",
+    senadores: [
+      { posicion: 1, nombre: "CHRISTIAN CARLOS HERNAN CASTILLO" },
+      { posicion: 2, nombre: "MARIA DE LAS MERCEDES TRIMARCHI" }
+    ],
+    diputados: [
+      { posicion: 1, nombre: "MYRIAM TERESA BREGMAN" },
+      { posicion: 2, nombre: "GABRIEL ESTEBAN SOLANO" },
+      { posicion: 3, nombre: "MARIA DE LAS MERCEDES DE MENDIETA" },
+      { posicion: 4, nombre: "PATRICIO DEL CORRO" },
+      { posicion: 5, nombre: "MARIA CELESTE FIERRO" },
+      { posicion: 6, nombre: "MARIANO SEBASTIAN ROSA" },
+      { posicion: 7, nombre: "VANINA NATALIA BIASI" },
+      { posicion: 8, nombre: "PABLO FERNANDO ALMEIDA" },
+      { posicion: 9, nombre: "LOURDES OLIVERIO" },
+      { posicion: 10, nombre: "FEDERICO RAUL PUY" },
+      { posicion: 11, nombre: "MARIA CARLA RODRIGUEZ" },
+      { posicion: 12, nombre: "DIEGO RUBEN SAAVEDRA" },
+      { posicion: 13, nombre: "ILEANA AMANDA ELENA LIDIA CELOTTO" }
+    ]
+  },
+  {
+    nombre: "CIUDADANOS UNIDOS",
+    color: "#ff9933",
+    senadores: [
+      { posicion: 1, nombre: "MARIA GRACIELA OCAÑA" },
+      { posicion: 2, nombre: "FERNANDO MARTIN OCAMPO" }
+    ],
+    diputados: [
+      { posicion: 1, nombre: "MARTIN LOUSTEAU" },
+      { posicion: 2, nombre: "PIERA AGOSTINA FERNANDEZ DE PICCOLI" },
+      { posicion: 3, nombre: "GUSTAVO MARCELO MARANGONI" },
+      { posicion: 4, nombre: "JESSICA SOLEDAD BARRETO" },
+      { posicion: 5, nombre: "ROBERT VINCENT CORTINA" },
+      { posicion: 6, nombre: "MARIA DOLORES MARTINEZ" },
+      { posicion: 7, nombre: "JUAN ALFONSIN" },
+      { posicion: 8, nombre: "NVARD NAZARYAN" },
+      { posicion: 9, nombre: "GUSTAVO ALEJANDRO MOLA" },
+      { posicion: 10, nombre: "PATRICIA ALEJANDRA CASERES" },
+      { posicion: 11, nombre: "AUGUSTO ALEJANDRO CARZOGLIO" },
+      { posicion: 12, nombre: "SILVIA ALEJANDRA STUCHLIK" },
+      { posicion: 13, nombre: "RAMIRO FERNANDEZ SARRAF" }
+    ]
+  },
+  {
+    nombre: "FRENTE PATRIOTA FEDERAL",
+    color: "#3366cc",
+    senadores: [
+      { posicion: 1, nombre: "ANGEL JAVIER ROMERO" },
+      { posicion: 2, nombre: "ALICIA MARIA QUINDOS" }
+    ],
+    diputados: [
+      { posicion: 1, nombre: "CESAR ZBINDEN" },
+      { posicion: 2, nombre: "JORGE GONZALEZ" },
+      { posicion: 3, nombre: "CARLOS FERNANDEZ" },
+      { posicion: 4, nombre: "LAURA MARTINEZ" },
+      { posicion: 5, nombre: "SERGIO RODRIGUEZ" },
+      { posicion: 6, nombre: "MARCELO BUSTOS" },
+      { posicion: 7, nombre: "MARIA DEL CARMEN RODRIGUEZ" },
+      { posicion: 8, nombre: "DANIEL RIOS" },
+      { posicion: 9, nombre: "LAURA RIOS" },
+      { posicion: 10, nombre: "JOSE IGNACIO RIOS" },
+      { posicion: 11, nombre: "MARIA ALEJANDRA RIOS" },
+      { posicion: 12, nombre: "JUAN PABLO RIOS" },
+      { posicion: 13, nombre: "PEDRO ANTONIO RIOS" }
+    ]
+  },
+  {
+    nombre: "PARTIDO SOCIALISTA AUTENTICO",
+    color: "#99cc66",
+    senadores: [
+      { posicion: 1, nombre: "FRANCISCO MORENO GUIRADO" },
+      { posicion: 2, nombre: "ELSA MERCEDES MORALES" }
+    ],
+    diputados: [
+      { posicion: 1, nombre: "MARIO FRANCISCO MAZZITELLI" },
+      { posicion: 2, nombre: "FLOR DEL ROCIO ARMAS ASMAD" },
+      { posicion: 3, nombre: "ARIEL ARNALDO RODRIGUEZ" },
+      { posicion: 4, nombre: "MARIA LUCILA GUADALUPE LANCIONI" },
+      { posicion: 5, nombre: "FACUNDO TOMAS MUSCATELLO" },
+      { posicion: 6, nombre: "MARIA CRISTINA FIGUEROA" },
+      { posicion: 7, nombre: "LUIS OSCAR SIERRA ESTRADA" },
+      { posicion: 8, nombre: "MERCEDES CAROLINA CARABAJAL" },
+      { posicion: 9, nombre: "MARCELINO IÑIGO LEDESMA" },
+      { posicion: 10, nombre: "PATRICIA ORTEGA ALFARO" },
+      { posicion: 11, nombre: "CARLOS ALBERTO QUINTANA" },
+      { posicion: 12, nombre: "MARIA FLORENCIA MERELE" },
+      { posicion: 13, nombre: "JORGE DANIEL LUGONES" }
+    ]
+  },
+  {
+    nombre: "PARTIDO COMUNISTA",
+    color: "#cc0000",
+    senadores: [
+      { posicion: 1, nombre: "ARIEL SEBASTIAN ELGER VARGAS" },
+      { posicion: 2, nombre: "NURIA INES GINIGER" }
+    ],
+    diputados: [
+      { posicion: 1, nombre: "ANTONELLA BIANCO" },
+      { posicion: 2, nombre: "IGNACIO CAMPORA" },
+      { posicion: 3, nombre: "CRISTINA ADRIANA IBARRA" },
+      { posicion: 4, nombre: "ROCCO CARBONE" },
+      { posicion: 5, nombre: "MARIA LUISA LEON" },
+      { posicion: 6, nombre: "MANUEL SANTOS" },
+      { posicion: 7, nombre: "LAURA NATALIA MINGHETTI" },
+      { posicion: 8, nombre: "RAUL CAROU" },
+      { posicion: 9, nombre: "ZAIRA ABRAHAAN HOM" },
+      { posicion: 10, nombre: "MARCELO FABIAN RODRIGUEZ" },
+      { posicion: 11, nombre: "HEBE AILEN MONTENEGRO" },
+      { posicion: 12, nombre: "DARDO NORBERTO PRUSAK" },
+      { posicion: 13, nombre: "MARIA DOLORES FERNANDEZ" }
+    ]
+  },
+  {
+    nombre: "MOVIMIENTO DE JUBILADOS Y JUVENTUD",
+    color: "#9999cc",
+    senadores: [
+      { posicion: 1, nombre: "ESTEBAN PAULON" },
+      { posicion: 2, nombre: "DANIELA CECILIA SOLDANO" }
+    ],
+    diputados: [
+      { posicion: 1, nombre: "GABRIEL ALEJANDRO KATZ" },
+      { posicion: 2, nombre: "DIANA HELENA MAFFIA" },
+      { posicion: 3, nombre: "GABRIEL PURICELLI YAÑEZ" },
+      { posicion: 4, nombre: "MARIA DE LA CRUZ RACHID" },
+      { posicion: 5, nombre: "PEDRO FERNANDO NUÑEZ" },
+      { posicion: 6, nombre: "VALERIA SILVANA LLOBET" },
+      { posicion: 7, nombre: "ADRIAN OMAR HELIEN" },
+      { posicion: 8, nombre: "VALERIA KARINA ODETTI" },
+      { posicion: 9, nombre: "JULIAN LEONARDO D ANGELO" },
+      { posicion: 10, nombre: "ANA ELISA WORTMAN" },
+      { posicion: 11, nombre: "JUAN MARTIN GRAÑA" },
+      { posicion: 12, nombre: "SILVIA INES SANCHEZ PUCH" },
+      { posicion: 13, nombre: "FERNANDO MANUEL SUAREZ" }
+    ]
+  },
+  {
+    nombre: "INSTRUMENTO ELECTORAL POR LA UNIDAD POPULAR",
+    color: "#0066cc",
+    senadores: [
+      { posicion: null, nombre: "NO PRESENTA" }
+    ],
+    diputados: [
+      { posicion: 1, nombre: "CLAUDIO RAUL LOZANO" },
+      { posicion: 2, nombre: "MARIA EVA KOUTSOVITIS" },
+      { posicion: 3, nombre: "JONATAN EMANUEL BALDIVIEZO" },
+      { posicion: 4, nombre: "NINA ISABEL BRUGO MARCO" },
+      { posicion: 5, nombre: "PABLO BERGEL" },
+      { posicion: 6, nombre: "MYRIAM LEONOR GODOY ARROYO" },
+      { posicion: 7, nombre: "SERGIO DANIEL PARRA" },
+      { posicion: 8, nombre: "MAGDALENA SOLEDAD SALINAS" },
+      { posicion: 9, nombre: "JOSE MARIA PENA" },
+      { posicion: 10, nombre: "MAGALÍ ZIRULNIKOFF" },
+      { posicion: 11, nombre: "CARLOS EDUARDO SCALLY" },
+      { posicion: 12, nombre: "SOLEDAD POZZUTO" },
+      { posicion: 13, nombre: "RAUL HUMBERTO DIAZ" }
+    ]
+  },
+];
+
+const App = () => {
+  const [tipo, setTipo] = useState("todos");
+  const [agrupacion, setAgrupacion] = useState("todas");
+
+  // Lógica para filtrar y mostrar el listado completo o un resumen
+  const agrupacionesAMostrar = (() => {
+    if (agrupacion === "todas") {
+      return candidaturasCompletas.map(a => ({
+        ...a,
+        senadores: a.senadores.length === 1 && a.senadores[0].nombre === "NO PRESENTA" 
+          ? a.senadores
+          : a.senadores.slice(0, 2),
+        diputados: a.diputados.slice(0, 5)
+      }));
+    } else {
+      const seleccionada = candidaturasCompletas.find(a => a.nombre === agrupacion);
+      return seleccionada ? [seleccionada] : [];
+    }
+  })();
+
+  const cardStyle = (color) => ({
+    backgroundColor: color,
+    borderRadius: "10px",
+    padding: "16px",
+    boxShadow: "0 4px 6px rgba(0, 0, 0, 0.1)",
+    transition: "transform 0.2s ease-in-out",
+    width: "100%",
+    maxWidth: "400px"
+  });
+
+  const selectStyle = {
+    padding: "8px 12px",
+    borderRadius: "8px",
+    border: "1px solid #ccc",
+    outline: "none",
+    cursor: "pointer",
+    margin: "0 8px"
+  };
+
+  const containerStyle = {
+    fontFamily: "'Poppins', sans-serif",
+    minHeight: "100vh",
+    background: "#f0f2f5",
+    padding: "20px",
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center"
+  };
+
+  const headingStyle = {
+    fontSize: "2rem",
+    fontWeight: "bold",
+    textAlign: "center",
+    marginBottom: "20px"
+  };
+
+  const listContainerStyle = {
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
+    gap: "20px",
+    width: "100%",
+    maxWidth: "1200px",
+    justifyItems: "center"
+  };
+
+  const listStyle = {
+    listStyleType: "none",
+    paddingLeft: "0",
+    marginTop: "8px"
+  };
+
+  const listItemStyle = {
+    marginBottom: "4px"
+  };
+
+  const h3Style = {
+    fontWeight: "600",
+    marginBottom: "4px"
+  };
+
+  return (
+    <div style={containerStyle}>
+      <h1 style={headingStyle}>Candidaturas a Senadores y Diputados Nacionales 2025 | CABA</h1>
+
+      {/* Filtros */}
+      <div style={{ display: "flex", gap: "16px", justifyContent: "center", marginBottom: "20px", flexWrap: "wrap" }}>
+        <select value={tipo} onChange={(e) => setTipo(e.target.value)} style={selectStyle}>
+          <option value="todos">Todos</option>
+          <option value="senadores">Senadores</option>
+          <option value="diputados">Diputados</option>
+        </select>
+
+        <select value={agrupacion} onChange={(e) => setAgrupacion(e.target.value)} style={selectStyle}>
+          <option value="todas">Todas las agrupaciones</option>
+          {candidaturasCompletas.map(a => (
+            <option key={a.nombre} value={a.nombre}>{a.nombre}</option>
+          ))}
+        </select>
+      </div>
+
+      {/* Listado */}
+      <div style={listContainerStyle}>
+        {agrupacionesAMostrar.map(a => (
+          <div key={a.nombre} style={cardStyle(a.color)}>
+            <h2 style={{ fontSize: "1.25rem", fontWeight: "bold", marginBottom: "8px" }}>{a.nombre}</h2>
+            {(tipo === "todos" || tipo === "senadores") && (
+              <div>
+                <h3 style={h3Style}>Senadores</h3>
+                <ul style={listStyle}>
+                  {a.senadores.length === 1 && a.senadores[0].nombre === "NO PRESENTA" ? (
+                    <li style={listItemStyle} key="no-presenta">NO PRESENTA CANDIDATOS</li>
+                  ) : (
+                    a.senadores.map((c) => (
+                      <li key={c.posicion} style={listItemStyle}>{c.posicion}. {c.nombre}</li>
+                    ))
+                  )}
+                </ul>
+              </div>
+            )}
+            {(tipo === "todos" || tipo === "diputados") && (
+              <div style={{ marginTop: (tipo === "todos" ? "16px" : "0") }}>
+                <h3 style={h3Style}>Diputados</h3>
+                <ul style={listStyle}>
+                  {a.diputados.map((c) => (
+                    <li key={c.posicion} style={listItemStyle}>{c.posicion}. {c.nombre}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default App;
